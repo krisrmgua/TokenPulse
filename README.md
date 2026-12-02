@@ -119,7 +119,7 @@ The labeled sheets enlarge the app’s actual rendered artwork 2× for detail. T
 
 ## Screenshots
 
-Screenshots of the current Electron interface on macOS, using fictional projects, accounts, jobs, and values. No personal data or live credentials are used.
+Screenshots of the current Electron interface on macOS, using fictional accounts, allowances, and spend. No personal data or live credentials are used.
 
 <a href="docs/screenshots/overview.png"><img src="docs/screenshots/overview.png" alt="TokenPulse main view with sample data" width="780" /></a>
 
