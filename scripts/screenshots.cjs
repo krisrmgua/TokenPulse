@@ -12,7 +12,7 @@ app.commandLine.appendSwitch('force-device-scale-factor', '2');
 app.commandLine.appendSwitch('lang', 'en-US');
 const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
 app.whenReady().then(async () => {
-  // Only bundled local resources. No provider, broker, Git host, or localhost API calls.
+  // Only bundled local resources. Cancel anything that is not a file, data, or devtools URL.
   session.defaultSession.webRequest.onBeforeRequest((details, callback) => {
     callback({ cancel: !/^(file:|data:|devtools:)/.test(details.url) });
   });

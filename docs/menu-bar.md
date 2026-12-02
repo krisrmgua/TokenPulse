@@ -2,7 +2,7 @@
 
 TokenPulse covers all seven supported styles across all four allowance providers (28 examples), all five providers individually and together, both spend-compatible styles for OpenAI and work spend (8 examples), current monochrome provider marks, capsule backgrounds, every size, and allowance statuses.
 
-Every icon/capsule is produced by the app’s real drawing functions. Sample values are fictional. Labeled sheets enlarge rendered PNGs 2×; the combined TokenPulse strip retains its original Retina pixels. No account data, credentials, private repository data, job state, or live prices are read. The entry point never starts the production backend and blocks network requests.
+Every icon/capsule is produced by the app’s real drawing functions. Sample allowance and spend values are fictional. Labeled sheets enlarge rendered PNGs 2×; the combined TokenPulse strip retains its original Retina pixels. The capture reads bundled artwork and the compiled drawing code, not account data or credentials. The entry point never starts the production backend and blocks network requests.
 
 ## Single combined pill
 
