@@ -12,7 +12,6 @@ dist-electron/
 release/
 assets/
 *.log
-tmp-statusbar-preview/
 
 # Python
 __pycache__/
