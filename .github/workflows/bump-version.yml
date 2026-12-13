@@ -49,6 +49,10 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # Bump from the current main, not this run's triggering commit. Two merges in quick
+          # succession used to both bump to the same version, and the second tag push failed.
+          git fetch origin main
+          git checkout -q -B main origin/main
           npm version patch --no-git-tag-version
           VERSION="$(node -p "require('./package.json').version")"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
