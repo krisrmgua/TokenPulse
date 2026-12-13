@@ -32,6 +32,11 @@ export function stripTerminalSequences(raw: string): string {
 }
 
 /** A finished reset label ends in a clock time or Claude's `(Zone/Name)` suffix. */
+/** The reset time, without the "· 3h 22m of 5h" or "· day 2 of 7" note Claude adds after it. */
+export function resetClock(raw: string): string {
+  return raw.split(/\s+·\s+/)[0].trim();
+}
+
 export function isCompleteResetDescription(raw: string): boolean {
   const reset = raw.trim();
   if (reset.length < 4) return false;
@@ -222,7 +227,7 @@ function usageWindow(label: RegExp, text: string): ClaudeUsageWindow | undefined
   if (!match) return undefined;
   const used = Number(match[1]);
   if (!Number.isInteger(used) || used < 0 || used > 100) return undefined;
-  const reset = match[2].replace(/[│┆┊]/g, "").trim();
+  const reset = resetClock(match[2].replace(/[│┆┊]/g, "").trim());
   if (!isCompleteResetDescription(reset)) return undefined;
   return { percentLeft: 100 - used, resetDescription: reset };
 }
