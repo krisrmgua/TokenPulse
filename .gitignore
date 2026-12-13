@@ -11,7 +11,6 @@ dist/
 dist-electron/
 release/
 *.log
-tmp-statusbar-preview/
 
 # Python
 __pycache__/
