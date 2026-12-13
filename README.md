@@ -401,15 +401,6 @@ cd menubar
 
 `./install.sh` replaces `~/Applications/TokenPulse.app` with the Swift build (same bundle id as Electron), so only one of those two can own that path.
 
-To run Swift **alongside** Electron for visual compare:
-
-```bash
-cd menubar
-./install-alongside-electron.sh
-```
-
-That installs `~/Applications/TokenPulse-Swift.app` (`com.kris.tokenpulse.swift`) without touching the Electron app or its LaunchAgent. Quit Swift when done: `pkill -f 'TokenPulse-Swift.app/Contents/MacOS/TokenPulse'`.
-
 ## Version
 
 The shipping version lives in `package.json` → `version`. Electron Builder embeds it, so the panel footer/header (`vX.Y.Z`) matches `app.getVersion()`.
