@@ -4,5 +4,5 @@
 
 ## Test plan
 
-- [ ] `swift run TokenPulse --selftest`
+- [ ] `npm run typecheck` and `npm run build`
 - [ ] 
