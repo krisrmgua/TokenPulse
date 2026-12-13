@@ -16,7 +16,7 @@ labels: bug
 
 ## Environment
 
-- macOS version:
+- OS and version:
 - TokenPulse commit or install date:
 - Which source (ChatGPT, Claude, Cursor, Grok Bot, OpenAI):
 
