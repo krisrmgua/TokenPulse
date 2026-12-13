@@ -126,9 +126,9 @@ enum ClaudeUsageParse {
               let resetRange = Range(match.range(at: 2), in: text)
         else { return nil }
 
-        let reset = text[resetRange]
+        let reset = resetClock(text[resetRange]
             .trimmingCharacters(in: CharacterSet.whitespacesAndNewlines
-                .union(CharacterSet(charactersIn: "│┆┊")))
+                .union(CharacterSet(charactersIn: "│┆┊"))))
         // Claude paints reset labels word-by-word ("Sep" then "16" then "at…").
         // Reject half-drawn frames so we do not freeze "Resets: Sep" in the menu.
         guard isCompleteResetDescription(reset) else { return nil }
@@ -138,6 +138,11 @@ enum ClaudeUsageParse {
 
     /// A finished reset label ends in a clock time or Claude's `(Zone/Name)`
     /// suffix. Mid-paint frames stop anywhere ("Sep", "Oct 3 a").
+    /// The reset time, without the "· 3h 22m of 5h" or "· day 2 of 7" note Claude adds after it.
+    static func resetClock(_ raw: String) -> String {
+        (raw.components(separatedBy: " · ").first ?? raw).trimmingCharacters(in: .whitespaces)
+    }
+
     static func isCompleteResetDescription(_ raw: String) -> Bool {
         let reset = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard reset.count >= 4 else { return false }

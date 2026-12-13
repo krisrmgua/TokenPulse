@@ -453,6 +453,24 @@ test("claude /usage parse keeps a finished weekly row", () => {
   assert.equal(isCompleteUsageFrame(sessionOnly, partial), false);
 });
 
+test("claude /usage parse reads the newer screen with a note after each reset", () => {
+  const raw = [
+    "Current session",
+    "13% used",
+    "Resets 3:30pm (America/Denver) · 3h 22m of 5h",
+    "Current week (all models)",
+    "4% used",
+    "Resets Dec 19 at 10am (America/Denver) · day 2 of 7",
+  ].join("\n");
+  const snap = parseClaudeUsage(raw, 0, "claude");
+  assert.ok(snap);
+  assert.equal(snap.session?.percentLeft, 87);
+  assert.equal(snap.session?.resetDescription, "3:30pm (America/Denver)");
+  assert.equal(snap.weekly?.percentLeft, 96);
+  assert.equal(snap.weekly?.resetDescription, "Dec 19 at 10am (America/Denver)");
+  assert.equal(isCompleteUsageFrame(snap, raw), true);
+});
+
 test("menu bar styles number in order", () => {
   assert.deepEqual(
     BAR_DESIGNS.map((d) => d.number),
