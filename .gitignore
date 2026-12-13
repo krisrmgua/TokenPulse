@@ -19,7 +19,6 @@ __pycache__/
 venv/
 
 # Aggregator local DB (runtime state, not source)
-aggregator/*.db
 
 # Env
 .env
