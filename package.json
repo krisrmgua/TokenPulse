@@ -1,7 +1,7 @@
 {
   "name": "tokenpulse",
   "productName": "TokenPulse",
-  "version": "0.5.78",
+  "version": "0.5.79",
   "description": "AI allowance and spend tracker for the macOS menu bar and the Windows system tray",
   "main": "dist-electron/main.js",
   "author": "Kristopher Simmons",
@@ -28,7 +28,7 @@
     "files": [
       "dist/**/*",
       "dist-electron/**/*",
-    "!dist-electron/selftest.test.js",
+      "!dist-electron/selftest.test.js",
       "package.json",
       "menubar/Artwork/icon-*.png"
     ],
