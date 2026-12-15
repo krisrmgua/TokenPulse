@@ -28,6 +28,7 @@
     "files": [
       "dist/**/*",
       "dist-electron/**/*",
+    "!dist-electron/selftest.test.js",
       "package.json",
       "menubar/Artwork/icon-*.png"
     ],
