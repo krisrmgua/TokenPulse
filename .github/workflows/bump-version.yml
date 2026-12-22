@@ -80,7 +80,18 @@ jobs:
             --subject "chore: release ${VERSION} [skip ci]" \
             --body "Automated patch bump."
           git fetch origin main
-          git tag -f "v${VERSION}" "origin/main"
-          git push origin "v${VERSION}"
+          # A re-run or an overlapping run can find the tag already pushed. Plain pushes are
+          # rejected then, which failed the job. Skip the push when the remote tag is this commit.
+          TARGET="$(git rev-parse origin/main)"
+          REMOTE="$(git ls-remote --tags origin "refs/tags/v${VERSION}^{}" "refs/tags/v${VERSION}" | awk 'NR==1{print $1}')"
+          if [ -z "$REMOTE" ]; then
+            git tag "v${VERSION}" "$TARGET"
+            git push origin "v${VERSION}"
+          elif [ "$REMOTE" = "$TARGET" ]; then
+            echo "Tag v${VERSION} already points at ${TARGET} on origin. Nothing to push."
+          else
+            echo "::error::Tag v${VERSION} already exists on origin at ${REMOTE}, not ${TARGET}. Not moving it."
+            exit 1
+          fi
           # Best-effort cleanup over git. A failure here must not fail the release.
           git push origin --delete "chore/release-version" || echo "::warning::could not delete chore/release-version"
