@@ -411,6 +411,8 @@ The shipping version lives in `package.json` → `version`. Electron Builder emb
 2. Opens a short-lived release PR and squash-merges it as `chore: release X.Y.Z [skip ci]`
 3. Tags `vX.Y.Z` on `main`
 
+The job runs on GitHub-hosted Linux (`ubuntu-latest`), not on a self-hosted runner.
+
 The `[skip ci]` marker stops the bump job from looping on its own commit.
 
 
