@@ -161,11 +161,6 @@ for (name, slug) in providers {
         exit(1)
     }
     try writePNG(plainImg, to: outDir.appendingPathComponent("\(slug).png"))
-    guard let themedImg = providerImage(name, themed: true) else {
-        fputs("failed: \(name) themed\n", stderr)
-        exit(1)
-    }
-    try writePNG(themedImg, to: outDir.appendingPathComponent("\(slug)-themed.png"))
-    print("wrote \(slug).png + \(slug)-themed.png")
+    print("wrote \(slug).png")
 }
 print("done → \(outDir.path)")
