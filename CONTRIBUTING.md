@@ -10,6 +10,7 @@ Issues and pull requests are welcome.
 npm ci
 npm run typecheck
 npm run build
+npm test
 ```
 
 4. Do not commit API keys, tokens, `auth.json`, Keychain exports, or local Application Support files.
