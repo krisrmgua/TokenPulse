@@ -31,12 +31,12 @@ export function stripTerminalSequences(raw: string): string {
   return out;
 }
 
-/** A finished reset label ends in a clock time or Claude's `(Zone/Name)` suffix. */
 /** The reset time, without the "· 3h 22m of 5h" or "· day 2 of 7" note Claude adds after it. */
 export function resetClock(raw: string): string {
   return raw.split(/\s+·\s+/)[0].trim();
 }
 
+/** A finished reset label ends in a clock time or Claude's `(Zone/Name)` suffix. */
 export function isCompleteResetDescription(raw: string): boolean {
   const reset = raw.trim();
   if (reset.length < 4) return false;

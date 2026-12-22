@@ -136,13 +136,13 @@ enum ClaudeUsageParse {
                                  resetDescription: reset)
     }
 
-    /// A finished reset label ends in a clock time or Claude's `(Zone/Name)`
-    /// suffix. Mid-paint frames stop anywhere ("Sep", "Oct 3 a").
     /// The reset time, without the "· 3h 22m of 5h" or "· day 2 of 7" note Claude adds after it.
     static func resetClock(_ raw: String) -> String {
         (raw.components(separatedBy: " · ").first ?? raw).trimmingCharacters(in: .whitespaces)
     }
 
+    /// A finished reset label ends in a clock time or Claude's `(Zone/Name)`
+    /// suffix. Mid-paint frames stop anywhere ("Sep", "Oct 3 a").
     static func isCompleteResetDescription(_ raw: String) -> Bool {
         let reset = raw.trimmingCharacters(in: .whitespacesAndNewlines)
         guard reset.count >= 4 else { return false }
