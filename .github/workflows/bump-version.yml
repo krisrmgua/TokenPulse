@@ -76,9 +76,23 @@ jobs:
           PR: ${{ steps.cpr.outputs.pull-request-number }}
         run: |
           set -euo pipefail
-          gh pr merge "$PR" --squash \
-            --subject "chore: release ${VERSION} [skip ci]" \
-            --body "Automated patch bump."
+          # main can move while this run is open. GitHub then refuses the merge with
+          # "Base branch was modified". Bring the release branch up to main and retry.
+          merged=0
+          for attempt in 1 2 3; do
+            if gh pr merge "$PR" --squash \
+                --subject "chore: release ${VERSION} [skip ci]" \
+                --body "Automated patch bump."; then
+              merged=1; break
+            fi
+            echo "::warning::merge attempt ${attempt} failed; updating the release branch and retrying"
+            sleep 5
+            gh pr update-branch "$PR" || true
+          done
+          if [ "$merged" != 1 ]; then
+            echo "::error::release PR ${PR} could not be merged after 3 attempts"
+            exit 1
+          fi
           git fetch origin main
           # A re-run or an overlapping run can find the tag already pushed. Plain pushes are
           # rejected then, which failed the job. Skip the push when the remote tag is this commit.
