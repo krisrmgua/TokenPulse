@@ -29,17 +29,6 @@ jobs:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
-      # The self-hosted runner image has no GitHub CLI. Install a pinned release into RUNNER_TEMP.
-      - name: Install GitHub CLI
-        env:
-          GH_VERSION: "2.63.2"
-        run: |
-          set -euo pipefail
-          arch="$(dpkg --print-architecture)"
-          curl -fsSL "https://github.com/cli/cli/releases/download/v${GH_VERSION}/gh_${GH_VERSION}_linux_${arch}.tar.gz" \
-            | tar -xz -C "$RUNNER_TEMP"
-          echo "$RUNNER_TEMP/gh_${GH_VERSION}_linux_${arch}/bin" >> "$GITHUB_PATH"
-
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
