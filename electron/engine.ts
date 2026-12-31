@@ -413,6 +413,9 @@ export class Engine {
       openAIKeyConfigured: this.keys.isConfigured(),
       dataDir: this.meta.dataDir,
       version: this.meta.version,
+      // The main process fills in the update fields (see main.ts withIcons).
+      update: null,
+      updateProgress: null,
       icons: {
         chatgpt: "",
         cursor: "",

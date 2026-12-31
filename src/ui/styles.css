@@ -169,6 +169,95 @@ button {
   }
 }
 
+.update {
+  padding: 10px 16px 0;
+  flex: 0 0 auto;
+}
+
+.update:empty {
+  display: none;
+}
+
+.update-banner {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px;
+  border: 1px solid rgba(88, 210, 236, 0.4);
+  border-radius: 10px;
+  background: rgba(88, 210, 236, 0.08);
+  color: var(--ink);
+}
+
+.update-banner > svg {
+  flex: 0 0 auto;
+  width: 25px;
+  height: 25px;
+  color: var(--cyan);
+}
+
+.update-banner > span {
+  flex: 1;
+  min-width: 0;
+}
+
+.update-banner strong,
+.update-banner small {
+  display: block;
+}
+
+.update-banner strong {
+  font-size: 13px;
+  font-weight: 650;
+}
+
+.update-banner small {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.35;
+}
+
+.update-banner .update-action {
+  flex: none;
+  appearance: none;
+  border: 0;
+  border-radius: 7px;
+  padding: 7px 10px;
+  background: var(--cyan);
+  color: #06121a;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.update-banner .update-action:hover {
+  filter: brightness(1.08);
+}
+
+.update-banner .dismiss {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 20px;
+  height: 20px;
+  flex: 0 0 auto;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.update-banner .dismiss:hover {
+  background: rgba(255, 255, 255, 0.16);
+}
+
 .tabbar {
   display: flex;
   align-items: center;

@@ -24,6 +24,8 @@ import { Pricing } from "./pricing";
 import { createTrayIcon } from "./tray";
 import { renderMark } from "./iconRaster";
 import { providerIconMap } from "./providerArt";
+import { UpdateChecker } from "./updateCheck";
+import { bundlePath, readSource, SourceUpdate } from "./sourceUpdate";
 import { blocksFromSources, createStatusBarImage } from "./statusBar";
 import { startOfDay } from "./format";
 import { fetchOpenAISpend } from "./sources/openai";
@@ -53,6 +55,9 @@ let watchdog: NodeJS.Timeout | null = null;
 let prefs: PrefsStore;
 let keys: OpenAIKeyStore;
 let timer: NodeJS.Timeout | undefined;
+let updates: UpdateChecker | null = null;
+/** Set only for an app built on this Mac from its own repository. */
+let sourceUpdate: SourceUpdate | null = null;
 /** Keep alive — Electron GCs unreferenced Notification before the banner shows. */
 let activeNotification: Notification | null = null;
 
@@ -231,10 +236,27 @@ function togglePanel(): void {
 }
 
 function withIcons(st: AppState): AppState {
+  const update = updates?.snapshot() ?? null;
   return {
     ...st,
     icons: providerIconMap(64),
+    update: update && { ...update, installable: sourceUpdate !== null },
+    updateProgress: sourceUpdate?.state ?? null,
   };
+}
+
+/** Only an app built on this Mac from its own repository can rebuild itself. Packaged copies made elsewhere cannot. */
+function createSourceUpdate(): SourceUpdate | null {
+  const bundle = bundlePath(app.getPath("exe"));
+  const source = readSource(require("../package.json")); // eslint-disable-line @typescript-eslint/no-require-imports
+  if (!app.isPackaged || process.platform !== "darwin" || !bundle || !source) return null;
+  return new SourceUpdate({
+    source,
+    bundle,
+    version: app.getVersion(),
+    dataDir: app.getPath("userData"),
+    scripts: path.join(__dirname, "..", "scripts", "macos"),
+  }, { quit: () => app.quit() }, () => broadcast());
 }
 
 async function updateTray(): Promise<void> {
@@ -501,6 +523,16 @@ function wireIpc(): void {
   });
 
   ipcMain.handle("tp:quit", () => app.quit());
+
+  ipcMain.handle("tp:dismissUpdate", () => updates?.dismiss());
+
+  // Builds and installs the version the banner shows. Without a source build, opens its release page instead.
+  ipcMain.handle("tp:installUpdate", () => {
+    const update = updates?.snapshot();
+    if (!update) return;
+    if (sourceUpdate) void sourceUpdate.run(update.version);
+    else void shell.openExternal(update.url);
+  });
 }
 
 function boot(): void {
@@ -533,6 +565,11 @@ function boot(): void {
 
   wireIpc();
   panel = createPanel();
+  // Tells a waiting in-app update that this version started, so the old app is not put back.
+  panel.webContents.once("did-finish-load", () => sourceUpdate?.started());
+  updates = new UpdateChecker("krisrmgua", "TokenPulse", () => app.getVersion(), broadcast);
+  sourceUpdate = createSourceUpdate();
+  updates.start();
   schedule();
   scheduleWatchdog();
   powerMonitor.on("resume", () => {
@@ -551,6 +588,8 @@ if (!gotLock) {
   app.on("before-quit", () => {
     if (timer) clearInterval(timer);
     if (watchdog) clearInterval(watchdog);
+    updates?.stop();
+    sourceUpdate?.stop();
   });
   // Tray app: stay alive with no windows.
   app.on("window-all-closed", () => {});

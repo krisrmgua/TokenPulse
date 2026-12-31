@@ -40,6 +40,8 @@ interface TokenPulseApi {
   hide: () => Promise<void>;
   fitHeight: (height: number) => Promise<void>;
   quit: () => Promise<void>;
+  dismissUpdate: () => Promise<void>;
+  installUpdate: () => Promise<void>;
   onChanged: (cb: () => void) => () => void;
   onOpened: (cb: () => void) => () => void;
 }
@@ -74,6 +76,7 @@ const el = {
   back: byId<HTMLButtonElement>("btn-back"),
   refresh: byId<HTMLButtonElement>("btn-refresh"),
   options: byId<HTMLButtonElement>("btn-options"),
+  update: byId("update"),
   tabbar: byId("tabbar"),
   chips: byId("chips"),
   sidebar: byId("sidebar"),
@@ -1047,6 +1050,37 @@ function renderHeader(st: AppState): void {
   el.back.hidden = !isNestedRoute();
 }
 
+/** Same banner as the Cadence and Pipeline Tracer apps: icon, title, one line of detail, and one action. */
+function renderUpdate(st: AppState): void {
+  const update = st.update;
+  const progress = st.updateProgress;
+  const working = !!progress && progress.state !== "failed";
+  const failed = progress?.state === "failed";
+  if (!update && !working) {
+    el.update.innerHTML = "";
+    return;
+  }
+  const version = update?.version ?? progress?.version ?? "";
+  const title = working ? `Updating to ${escapeHtml(progress!.version)}`
+    : failed ? "Update failed"
+    : "Update available";
+  const detail = failed ? (progress?.message ?? "The update failed.")
+    : progress?.state === "building" ? "Building the new version. TokenPulse keeps running."
+    : progress?.state === "installing" ? "Ready. TokenPulse reopens when it is done."
+    : update?.installable ? `Version ${escapeHtml(version)} is ready. TokenPulse reopens when it is done.`
+    : `Version ${escapeHtml(version)} is ready. Open the release to update.`;
+  const action = working ? ""
+    : update?.installable ? `<button type="button" class="update-action" data-act="install-update">${failed ? "Try again" : "Update"}</button>`
+    : `<button type="button" class="update-action" data-act="open-url" data-url="${escapeHtml(update?.url ?? "")}">Open release</button>`;
+  const dismiss = working ? "" : `<button type="button" class="dismiss" data-act="dismiss-update" title="Dismiss">×</button>`;
+  el.update.innerHTML = `<div class="update-banner" role="status">
+    <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 8v7M8.5 12.5 12 16l3.5-3.5"/></svg>
+    <span><strong>${title}</strong><small>${detail}</small></span>
+    ${action}
+    ${dismiss}
+  </div>`;
+}
+
 function renderTabs(): void {
   document.querySelectorAll<HTMLButtonElement>(".tab").forEach((t) => {
     t.classList.toggle("active", t.dataset.route === route);
@@ -1120,6 +1154,7 @@ function renderContent(st: AppState): void {
 function render(force = false): void {
   if (!state) return;
   renderHeader(state);
+  renderUpdate(state);
   renderTabs();
   renderChips(state);
   renderSidebar(state);
@@ -1131,7 +1166,7 @@ function render(force = false): void {
 
 function requestFit(): void {
   requestAnimationFrame(() => {
-    const chrome = el.top.offsetHeight + el.tabbar.offsetHeight + el.foot.offsetHeight;
+    const chrome = el.top.offsetHeight + el.update.offsetHeight + el.tabbar.offsetHeight + el.foot.offsetHeight;
     void api.fitHeight(chrome + el.inner.offsetHeight);
   });
 }
@@ -1193,6 +1228,12 @@ async function runAction(act: string, target: HTMLElement): Promise<void> {
     case "refresh":
       await api.refresh();
       await load(true);
+      return;
+    case "install-update":
+      await api.installUpdate();
+      return;
+    case "dismiss-update":
+      await api.dismissUpdate();
       return;
     case "save-key": {
       const key = inputValue("opt-key");
