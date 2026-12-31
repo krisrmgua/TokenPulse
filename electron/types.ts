@@ -212,6 +212,20 @@ export interface ScoreboardModel {
   sessions: number;
 }
 
+/** A newer published version. `installable` is true when this Mac can build and install it itself. */
+export interface AppUpdate {
+  version: string;
+  url: string;
+  installable?: boolean;
+}
+
+/** An in-app update that is building or installing, or that failed. */
+export interface UpdateProgress {
+  state: "building" | "installing" | "failed";
+  version: string;
+  message?: string;
+}
+
 export interface AppState {
   sources: SourceSnapshot[];
   combined: CombinedSpend | null;
@@ -227,6 +241,10 @@ export interface AppState {
   version: string;
   /** data:image/png icons for the panel. */
   icons: Record<SourceId, string>;
+  /** Null when current, unknown, or dismissed for this session. */
+  update: AppUpdate | null;
+  /** Set while an in-app update builds or installs, and after one fails. */
+  updateProgress: UpdateProgress | null;
 }
 
 export interface ActionResult {

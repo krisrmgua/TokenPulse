@@ -22,6 +22,8 @@ contextBridge.exposeInMainWorld("tokenpulse", {
   hide: () => ipcRenderer.invoke("tp:hide"),
   fitHeight: (height: number) => ipcRenderer.invoke("tp:fitHeight", height),
   quit: () => ipcRenderer.invoke("tp:quit"),
+  dismissUpdate: () => ipcRenderer.invoke("tp:dismissUpdate"),
+  installUpdate: () => ipcRenderer.invoke("tp:installUpdate"),
   onChanged: (cb: () => void) => subscribe("tp:changed", cb),
   onOpened: (cb: () => void) => subscribe("tp:opened", cb),
 });

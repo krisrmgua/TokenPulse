@@ -288,6 +288,8 @@ Combined work spend is Claude (local transcripts) + Cursor in **Work spend** mod
 
 A new install leaves every provider off. Claude, Cursor, ChatGPT, and Grok Bot start on **Personal**. OpenAI API has no personal mode; it stays org spend. **Reset to defaults** clears source and refresh choices and keeps the saved OpenAI key.
 
+**Updates.** When a newer version is tagged on GitHub, the panel shows an update banner with an **Update** button. A Mac that built TokenPulse from this clone (through `install.sh` or `npm run pack:mac`) builds the tagged version in a temporary clone, swaps the app, and reopens it. The previous app goes back if the new one does not start within 90 seconds. Other copies, such as a download from a release, show **Open release** instead. The banner is checked hourly, and **×** hides it until the next version.
+
 A failed remote fetch keeps the last good value. After about two and a half poll intervals the figures fade. Data older than 30 minutes is dropped.
 
 ---
@@ -385,7 +387,8 @@ npm run dev
 | `electron/` | Main process: tray, panel window, refresh engine, prefs, ledger |
 | `electron/sources/` | One reader per provider (Claude, Cursor, ChatGPT, OpenAI, Grok Bot) |
 | `src/ui/` | Panel HTML, CSS, and TypeScript |
-| `scripts/` | `install.sh` (macOS), `install.ps1` (Windows) |
+| `scripts/` | `install.sh` (macOS), `install.ps1` (Windows), `pack-mac.cjs` (records the source for in-app updates) |
+| `scripts/macos/` | `update-build.sh` and `update-swap.sh`, run by the in-app update |
 | `pricing.json` | Public model rates for the local transcript scan |
 | `bin/tokenpulse` | macOS start, stop, and login-start control |
 | `menubar/` | Legacy Swift menu-bar app |
