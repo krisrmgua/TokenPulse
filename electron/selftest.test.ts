@@ -873,3 +873,15 @@ test("combined spend tint mirrors Swift day vs month caps", () => {
     [237, 245, 255],
   );
 });
+
+test("the dismissed update version is saved in preferences", () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "tp-dismiss-"));
+  const file = path.join(dir, "prefs.json");
+  try {
+    fs.writeFileSync(file, JSON.stringify(defaultPrefs()));
+    new PrefsStore(file).update({ dismissedUpdate: "0.5.90" });
+    assert.equal(new PrefsStore(file).get().dismissedUpdate, "0.5.90");
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});

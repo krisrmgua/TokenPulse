@@ -262,6 +262,7 @@ export class PrefsStore {
     ) {
       this.data.cursorPersonalAllowanceUSD = patch.cursorPersonalAllowanceUSD;
     }
+    if (typeof patch.dismissedUpdate === "string") this.data.dismissedUpdate = patch.dismissedUpdate;
     if (typeof patch.openAtLogin === "boolean") {
       this.data.openAtLogin = patch.openAtLogin;
     }
@@ -374,6 +375,7 @@ export class PrefsStore {
     for (const id of SOURCE_IDS) {
       base.sources[id] = normalizeSource(id, raw.sources?.[id], base.sources[id]);
     }
+    if (typeof raw.dismissedUpdate === "string") base.dismissedUpdate = raw.dismissedUpdate;
     if (typeof raw.refreshMinutes === "number" && REFRESH_CHOICES.includes(raw.refreshMinutes)) {
       base.refreshMinutes = raw.refreshMinutes;
     }

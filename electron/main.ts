@@ -567,7 +567,8 @@ function boot(): void {
   panel = createPanel();
   // Tells a waiting in-app update that this version started, so the old app is not put back.
   panel.webContents.once("did-finish-load", () => sourceUpdate?.started());
-  updates = new UpdateChecker("krisrmgua", "TokenPulse", () => app.getVersion(), broadcast);
+  updates = new UpdateChecker("krisrmgua", "TokenPulse", () => app.getVersion(), broadcast,
+    prefs.get().dismissedUpdate, (dismissedUpdate) => prefs.update({ dismissedUpdate }));
   sourceUpdate = createSourceUpdate();
   updates.start();
   schedule();

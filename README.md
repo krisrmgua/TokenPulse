@@ -266,7 +266,7 @@ On first run of the setup `.exe`, SmartScreen may say "Windows protected your PC
 
 Turn on **Options → Open at login** to start TokenPulse with Windows.
 
-To update, `git pull` and run `.\scripts\install.ps1` again. To uninstall, use **Settings → Apps → TokenPulse**. Data under `%APPDATA%\TokenPulse` stays until you delete it.
+To update from the banner, choose **Update steps**. In your local clone, run `git pull --ff-only` and run `.\scripts\install.ps1` again. To uninstall, use **Settings → Apps → TokenPulse**. Data under `%APPDATA%\TokenPulse` stays until you delete it.
 
 ---
 
@@ -288,7 +288,7 @@ Combined work spend is Claude (local transcripts) + Cursor in **Work spend** mod
 
 A new install leaves every provider off. Claude, Cursor, ChatGPT, and Grok Bot start on **Personal**. OpenAI API has no personal mode; it stays org spend. **Reset to defaults** clears source and refresh choices and keeps the saved OpenAI key.
 
-**Updates.** When a newer version is tagged on GitHub, the panel shows an update banner with an **Update** button. A Mac that built TokenPulse from this clone (through `install.sh` or `npm run pack:mac`) builds the tagged version in a temporary clone, swaps the app, and reopens it. The previous app goes back if the new one does not start within 90 seconds. Other copies, such as a download from a release, show **Open release** instead. The banner is checked hourly, and **×** hides it until the next version.
+**Updates.** When a newer version is tagged on GitHub, the panel shows an update banner with an **Update** button. A Mac that built TokenPulse from this clone (through `install.sh` or `npm run pack:mac`) builds the tagged version in a temporary clone, swaps the app, and reopens it. The previous app goes back if the new one does not start within 90 seconds. On Windows, **Update steps** opens the tagged installation guide. Windows builds use the local PowerShell installer because releases do not publish a signed installer. Other Mac copies show **Open release**. The banner is checked hourly, and **×** hides it until the next version.
 
 A failed remote fetch keeps the last good value. After about two and a half poll intervals the figures fade. Data older than 30 minutes is dropped.
 
