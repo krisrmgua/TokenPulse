@@ -88,6 +88,7 @@ export function menuBarScaleFromRaw(scale: unknown, legacyCompact: unknown): Men
 export interface Prefs {
   version: 1;
   sources: Record<SourceId, SourcePrefs>;
+  dismissedUpdate?: string;
   refreshMinutes: number;
   cursorPersonalAllowanceUSD: number;
   openAtLogin: boolean;

@@ -1068,9 +1068,11 @@ function renderUpdate(st: AppState): void {
     : progress?.state === "building" ? "Building the new version. TokenPulse keeps running."
     : progress?.state === "installing" ? "Ready. TokenPulse reopens when it is done."
     : update?.installable ? `Version ${escapeHtml(version)} is ready. TokenPulse reopens when it is done.`
+    : st.platform === "win32" ? `Version ${escapeHtml(version)} is ready. Follow the Windows install steps to update.`
     : `Version ${escapeHtml(version)} is ready. Open the release to update.`;
   const action = working ? ""
     : update?.installable ? `<button type="button" class="update-action" data-act="install-update">${failed ? "Try again" : "Update"}</button>`
+    : st.platform === "win32" ? `<button type="button" class="update-action" data-act="open-url" data-url="https://github.com/krisrmgua/TokenPulse/blob/v${escapeHtml(version)}/README.md#install-on-windows">Update steps</button>`
     : `<button type="button" class="update-action" data-act="open-url" data-url="${escapeHtml(update?.url ?? "")}">Open release</button>`;
   const dismiss = working ? "" : `<button type="button" class="dismiss" data-act="dismiss-update" title="Dismiss">×</button>`;
   el.update.innerHTML = `<div class="update-banner" role="status">

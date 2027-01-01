@@ -64,13 +64,14 @@ export async function fetchLatestVersion(owner: string, repo: string): Promise<s
 export class UpdateChecker {
   private latest: AppUpdate | null = null;
   private timer: NodeJS.Timeout | null = null;
-  private dismissed: string | null = null;
 
   constructor(
     private owner: string,
     private repo: string,
     private currentVersion: () => string,
     private onChange: () => void,
+    private dismissed?: string,
+    private saveDismissed?: (version: string) => void,
   ) {}
 
   start(): void {
@@ -91,11 +92,12 @@ export class UpdateChecker {
   dismiss(): void {
     if (!this.latest) return;
     this.dismissed = this.latest.version;
+    this.saveDismissed?.(this.dismissed);
     this.latest = null;
     this.onChange();
   }
 
-  private async check(): Promise<void> {
+  async check(): Promise<void> {
     const version = await fetchLatestVersion(this.owner, this.repo);
     if (!version) return;
     const current = this.currentVersion();

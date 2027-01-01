@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { isNewer } from "./updateCheck";
+import { UpdateChecker, isNewer } from "./updateCheck";
 import { bundlePath, readSource } from "./sourceUpdate";
 
 const commit = "d9a64763f0992e0a86612f1e6c41be1ca37856f2";
@@ -28,4 +28,23 @@ test("an in-app update only replaces a real .app bundle", () => {
   assert.equal(bundlePath("/Users/kris/Applications/TokenPulse.app/Contents/MacOS/TokenPulse"),
     "/Users/kris/Applications/TokenPulse.app");
   assert.equal(bundlePath("/Users/kris/git-repos/TokenPulse/node_modules/electron/dist/electron"), null);
+});
+
+test("dismissal survives restart and a newer tag brings the banner back", async (t) => {
+  let tag = "v0.5.90";
+  t.mock.method(globalThis, "fetch", async () => Response.json([{ name: tag }]));
+  let saved: string | undefined;
+  const start = () => new UpdateChecker("krisrmgua", "TokenPulse", () => "0.5.89", () => {},
+    saved, (version) => { saved = version; });
+  const first = start();
+  await first.check();
+  assert.equal(first.snapshot()?.version, "0.5.90");
+  first.dismiss();
+  assert.equal(first.snapshot(), null);
+  const reopened = start();
+  await reopened.check();
+  assert.equal(reopened.snapshot(), null);
+  tag = "v0.5.91";
+  await reopened.check();
+  assert.equal(reopened.snapshot()?.version, "0.5.91");
 });
